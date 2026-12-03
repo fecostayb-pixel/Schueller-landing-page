@@ -46,7 +46,7 @@ export const Catalog: React.FC = () => {
   );
 
   const handleBuyClick = (product: Product) => {
-    const whatsappLink = buildProductWhatsAppUrl(product.name, product.price);
+    const whatsappLink = buildProductWhatsAppUrl(product.name, product.category);
     window.open(whatsappLink, '_blank', 'noopener,noreferrer');
   };
 

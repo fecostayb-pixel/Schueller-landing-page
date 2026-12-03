@@ -19,14 +19,40 @@ export const SITE_ASSETS = {
 
 export const WHATSAPP_NUMBER = '5521976506860';
 export const WHATSAPP_DISPLAY = '(21) 97650-6860';
-export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}`;
+export const WHATSAPP_BASE_URL = `https://wa.me/${WHATSAPP_NUMBER}`;
+export const WHATSAPP_SOURCE_LABEL = 'Origem: Site Schueller';
+export const WHATSAPP_DEFAULT_MESSAGE =
+  'Olá! Conheci a Schueller pelo site e gostaria de receber mais informações sobre os produtos e serviços.';
 
-export function buildProductWhatsAppUrl(productName: string, price?: number): string {
-  const formattedPrice = price?.toLocaleString('pt-BR', {
-    minimumFractionDigits: 2,
-  });
-  const message = `Olá, gostaria de comprar o produto: ${productName} (R$ ${formattedPrice})`;
-  return `${WHATSAPP_URL}?text=${encodeURIComponent(message)}`;
+export function encodeWhatsAppMessage(message: string): string {
+  return encodeURIComponent(message).replace(/!/g, '%21');
+}
+
+export function buildWhatsAppUrl(message: string = WHATSAPP_DEFAULT_MESSAGE): string {
+  return `${WHATSAPP_BASE_URL}?text=${encodeWhatsAppMessage(message)}`;
+}
+
+export const WHATSAPP_URL = buildWhatsAppUrl(WHATSAPP_DEFAULT_MESSAGE);
+
+export const WHATSAPP_CONFIG = {
+  sourceLabel: WHATSAPP_SOURCE_LABEL,
+  number: WHATSAPP_NUMBER,
+  displayNumber: WHATSAPP_DISPLAY,
+  defaultMessage: WHATSAPP_DEFAULT_MESSAGE,
+  url: WHATSAPP_URL,
+} as const;
+
+export function buildProductWhatsAppMessage(productName: string, category?: string): string {
+  if (category === 'enceradeiras') {
+    const modelMatch = productName.match(/S-\d+/i);
+    const modelLabel = modelMatch ? modelMatch[0].toUpperCase() : productName;
+    return `Olá! Conheci a Schueller pelo site e gostaria de receber mais informações sobre a enceradeira ${modelLabel}.`;
+  }
+  return `Olá! Conheci a Schueller pelo site e gostaria de receber mais informações sobre o produto ${productName}.`;
+}
+
+export function buildProductWhatsAppUrl(productName: string, category?: string): string {
+  return buildWhatsAppUrl(buildProductWhatsAppMessage(productName, category));
 }
 
 export const NAV_LINKS: NavLinkItem[] = [
