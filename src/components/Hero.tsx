@@ -1,0 +1,67 @@
+import React, { useState } from 'react';
+import { motion } from 'framer-motion';
+import { ArrowRight, ChevronDown } from 'lucide-react';
+import { SITE_ASSETS, WHATSAPP_URL } from '../data/siteConfig';
+
+export const Hero: React.FC = () => {
+  const [heroImage, setHeroImage] = useState<string>(SITE_ASSETS.heroPrimary);
+
+  return (
+    <div className="relative h-screen min-h-[700px] flex items-center justify-center overflow-hidden bg-zinc-950">
+      <div className="absolute inset-0 bg-gradient-to-b from-zinc-950 via-transparent to-zinc-950 z-10 pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80vw] h-[80vh] bg-red-900/10 blur-[120px] rounded-full pointer-events-none" />
+
+      <div className="absolute inset-0 flex items-center justify-center z-0">
+        <img
+          src={heroImage}
+          onError={() => setHeroImage(SITE_ASSETS.heroFallback)}
+          alt="Enceradeira Schueller Industrial"
+          style={{
+            maskImage: 'radial-gradient(circle at center, black 40%, transparent 70%)',
+            WebkitMaskImage: 'radial-gradient(circle at center, black 40%, transparent 70%)',
+          }}
+          className="w-full h-full object-cover md:object-contain scale-125 md:scale-150 brightness-[0.65] opacity-80"
+        />
+      </div>
+
+      <div className="relative z-20 flex flex-col items-center justify-center text-center px-6 max-w-5xl mx-auto mt-10">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+        >
+          <span className="inline-block px-4 py-1 bg-red-700/10 border border-red-700/20 text-red-400 rounded-full text-xs font-industrial tracking-[0.2em] mb-6">
+            Desde 1966
+          </span>
+          <h1 className="text-5xl md:text-7xl lg:text-8xl font-industrial font-bold mb-6 text-white drop-shadow-2xl shadow-black">
+            A Referência em Enceradeiras
+          </h1>
+          <p className="text-lg md:text-xl text-zinc-200 max-w-3xl mx-auto mb-10 font-light leading-relaxed drop-shadow-md">
+            Fabricante oficial e exclusivo das enceradeiras schueller
+          </p>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 text-sm font-semibold tracking-widest uppercase">
+            <a
+              href="#loja"
+              className="group relative px-8 py-4 bg-white text-black font-industrial overflow-hidden flex items-center gap-2 transition-all hover:bg-zinc-200"
+            >
+              Comprar Agora
+              <ArrowRight className="w-4 h-4 transition-all group-hover:translate-x-1" />
+            </a>
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-8 py-4 border border-zinc-600 bg-black/40 backdrop-blur-sm text-white font-industrial hover:bg-black/60 transition-colors"
+            >
+              Falar com Especialista
+            </a>
+          </div>
+        </motion.div>
+      </div>
+
+      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 z-30 animate-bounce">
+        <ChevronDown className="w-6 h-6 text-zinc-500" />
+      </div>
+    </div>
+  );
+};

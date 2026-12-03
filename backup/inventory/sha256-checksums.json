@@ -1,0 +1,172 @@
+[
+  {
+    "file": "inventory/download-manifest.json",
+    "bytes": 11993,
+    "sha256": "ce6ff197b1268dfb56bc61fd2ef822b0dbd233af1f73d88037afab3c41b1b3e6"
+  },
+  {
+    "file": "inventory/index.css.response.txt",
+    "bytes": 1824,
+    "sha256": "39df75ae928ccd40e868e439e677dcbc9457e26e11510a42da77c6894b1cc842"
+  },
+  {
+    "file": "inventory/robots.txt.response.txt",
+    "bytes": 1824,
+    "sha256": "39df75ae928ccd40e868e439e677dcbc9457e26e11510a42da77c6894b1cc842"
+  },
+  {
+    "file": "inventory/sitemap.xml.response.txt",
+    "bytes": 1824,
+    "sha256": "39df75ae928ccd40e868e439e677dcbc9457e26e11510a42da77c6894b1cc842"
+  },
+  {
+    "file": "original-assets/external-images/picsum-blackdisc.jpg",
+    "bytes": 30965,
+    "sha256": "4fddca4e0abdea4683bb755dac2e69bdd3ab20e4129d45f1a972ae29d38d1d95"
+  },
+  {
+    "file": "original-assets/external-images/picsum-cleaner.jpg",
+    "bytes": 35872,
+    "sha256": "af38b515662a5bb621381a3064340a203ab5e0c9c534fb62febb838889acb39f"
+  },
+  {
+    "file": "original-assets/external-images/picsum-gear.jpg",
+    "bytes": 38232,
+    "sha256": "7c4931e2dc1265100ed21cd47019a219c334cdf5d9180f633f0eab7634bef9bd"
+  },
+  {
+    "file": "original-assets/external-images/picsum-greendisc.jpg",
+    "bytes": 67097,
+    "sha256": "b8d73de4c341f7b598b4a542b1df2536a2c1e24942bbae3cd3eb4949d1c57684"
+  },
+  {
+    "file": "original-assets/external-images/picsum-pigdisc.jpg",
+    "bytes": 67595,
+    "sha256": "1de7c44244d83399953ccd4eb6b70d17c47385e91d6e6db9fb553d5207c447ab"
+  },
+  {
+    "file": "original-assets/external-images/picsum-stripper.jpg",
+    "bytes": 41865,
+    "sha256": "37740c329c2369a52372c7a7e3a4dfc43584a94eb03afa5a0b3a580d186a43ef"
+  },
+  {
+    "file": "original-assets/external-images/picsum-wax.jpg",
+    "bytes": 31778,
+    "sha256": "f465e2377b3adb46da469a5c1c49a28ce5bba9535f382a5da66a4e2b123529c9"
+  },
+  {
+    "file": "original-assets/favicon.png",
+    "bytes": 20685,
+    "sha256": "b7db02b8285465d5cdf92b41d8360320767388f5206e1f6ba2f237bd8229ff9a"
+  },
+  {
+    "file": "original-assets/fonts/01-UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2JL7SUc.woff2",
+    "bytes": 25960,
+    "sha256": "ca157063339ac4ad418f214f3abfed119b0798ab4d377386ce5c9e5a7a435ebd"
+  },
+  {
+    "file": "original-assets/fonts/02-UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa0ZL7SUc.woff2",
+    "bytes": 18748,
+    "sha256": "71d5ee93cc1e9f1d520a3a8b66456de18c7879d8df09d57fcd2eaff75fef0075"
+  },
+  {
+    "file": "original-assets/fonts/03-UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2ZL7SUc.woff2",
+    "bytes": 11232,
+    "sha256": "6e9e020a25f9b56d418f2c085b1d3c09725a4da23fe693a5b463064606732190"
+  },
+  {
+    "file": "original-assets/fonts/04-UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1pL7SUc.woff2",
+    "bytes": 18996,
+    "sha256": "1be3448e292fbf05ffe176fe1e43f135013d50b1e7d324ad1a558f623d3bb6f6"
+  },
+  {
+    "file": "original-assets/fonts/05-UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2pL7SUc.woff2",
+    "bytes": 10252,
+    "sha256": "5c66f9e07e90c6d4ac4922cc68d60de26c17b1858e677fb5e603fce3952b3ff2"
+  },
+  {
+    "file": "original-assets/fonts/06-UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7SUc.woff2",
+    "bytes": 85068,
+    "sha256": "34b9c504cab7a73e37b746343a449132e56cf7b5481af2cb81dc74dcff25c956"
+  },
+  {
+    "file": "original-assets/fonts/07-UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2",
+    "bytes": 48256,
+    "sha256": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62"
+  },
+  {
+    "file": "original-assets/fonts/08-TK3IWkUHHAIjg75cFRf3bXL8LICs1_Fv40pKlN4NNSeSASz7FmlbHYjedg.woff2",
+    "bytes": 13964,
+    "sha256": "fd48ff70d399cc905ec878993b1a72b6c0a4863c46118ec413e01e1fdc3127c3"
+  },
+  {
+    "file": "original-assets/fonts/09-TK3IWkUHHAIjg75cFRf3bXL8LICs1_Fv40pKlN4NNSeSASz7FmlSHYjedg.woff2",
+    "bytes": 11748,
+    "sha256": "95c3d8d1db01b5ecd85b0d90aa81d39d24231f74de28c7418cfd8c08261fe929"
+  },
+  {
+    "file": "original-assets/fonts/10-TK3IWkUHHAIjg75cFRf3bXL8LICs1_Fv40pKlN4NNSeSASz7FmlZHYjedg.woff2",
+    "bytes": 6204,
+    "sha256": "0e6ae07493c5ebae5e815123be8fe99b34f7b13dac4a0907e072e244dd7edcdd"
+  },
+  {
+    "file": "original-assets/fonts/11-TK3IWkUHHAIjg75cFRf3bXL8LICs1_Fv40pKlN4NNSeSASz7FmlYHYjedg.woff2",
+    "bytes": 19104,
+    "sha256": "99016932b273efa7d55b3a0ae9fe4babc6dbdcd7539f58a742697054f89b1142"
+  },
+  {
+    "file": "original-assets/fonts/12-TK3IWkUHHAIjg75cFRf3bXL8LICs1_Fv40pKlN4NNSeSASz7FmlWHYg.woff2",
+    "bytes": 21472,
+    "sha256": "571f3457dab507b6f2ce5394d593ca015251b69fea81ab7a546bd2368e9fc3ed"
+  },
+  {
+    "file": "original-assets/fonts/google-fonts.original.css",
+    "bytes": 18343,
+    "sha256": "cf786d90c4abfecc6af459390d8aaf0baa42b1c60fa13258385f83915c530cdc"
+  },
+  {
+    "file": "original-assets/images/hero-bg.jpg",
+    "bytes": 47860,
+    "sha256": "958cebce396a9514b0c63016cddfbb31848201be323aca5a85eace34143f0ca7"
+  },
+  {
+    "file": "original-assets/images/logo.png",
+    "bytes": 56228,
+    "sha256": "8528c244fb56c9249843a3d99a165c86a04642adc5f7599de8895daf5da65e4d"
+  },
+  {
+    "file": "original-assets/images/recond-final.jpg",
+    "bytes": 78985,
+    "sha256": "351623bbc891fc186175b725bd7017968178a9ea98cc25dfbcf27b4ecfee33c3"
+  },
+  {
+    "file": "original-assets/images/recond-initial.jpg",
+    "bytes": 121312,
+    "sha256": "12af36de9c55d26158bac395944249f5db6976caea4af6c8fb783e10a94e436f"
+  },
+  {
+    "file": "original-assets/images/recond-review.jpg",
+    "bytes": 51320,
+    "sha256": "793edc1e1d9d2a806637d94ffb3bb3257fe81aacb4fe301ea6f604e4451b9567"
+  },
+  {
+    "file": "original-assets/images/shculler.webp",
+    "bytes": 7233484,
+    "sha256": "970e0abf942a4ce7b3251af483321bd57cd4b15a03ac77a8fdafe60b4f2b3600"
+  },
+  {
+    "file": "original-assets/index-BmMcQ4jl.js",
+    "bytes": 413316,
+    "sha256": "cd7cd2b8d6208eb216a1de0b97cf1ce32fa32e052e8ad1f4ece543edb1b12338"
+  },
+  {
+    "file": "original-pages/index.html",
+    "bytes": 1824,
+    "sha256": "39df75ae928ccd40e868e439e677dcbc9457e26e11510a42da77c6894b1cc842"
+  },
+  {
+    "file": "screenshots/original-home-desktop-1440.png",
+    "bytes": 269533,
+    "sha256": "f08bd1f81b76f407fa285347ec2a5858a42b490833eab4ce1f4da1063744662d"
+  }
+]
