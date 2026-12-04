@@ -25,10 +25,15 @@ export const Contact: React.FC = () => {
                   <h4 className="font-industrial text-zinc-900 mb-2 uppercase tracking-widest text-sm">
                     Localização
                   </h4>
-                  <p className="text-zinc-600 text-sm leading-relaxed">
+                  <a
+                    href={CONTACT_INFO.mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-zinc-600 hover:text-red-700 transition-colors text-sm leading-relaxed block"
+                  >
                     {CONTACT_INFO.addressLine1} <br />
                     {CONTACT_INFO.addressLine2}
-                  </p>
+                  </a>
                 </div>
               </div>
 

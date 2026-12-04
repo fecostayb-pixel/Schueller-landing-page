@@ -81,14 +81,17 @@ export const HISTORY_TIMELINE: TimelineItem[] = [
 ];
 
 export const CONTACT_INFO = {
-  addressLine1: 'Rua Igualdade, 126 - Comendador soares',
-  addressLine2: 'Nova Iguaçu - RJ, 26275-320',
+  addressLine1: 'Av. Olegário Maciel, 531 - Barra da Tijuca',
+  addressLine2: 'Rio de Janeiro - RJ, 23595-330',
+  fullAddress: 'Av. Olegário Maciel, 531 - Barra da Tijuca, Rio de Janeiro - RJ, 23595-330',
   commercialEmail: 'comercial@enceradeiraschueller.com.br',
   supportEmail: 'contato@schueller.com.br',
   phoneDisplay: WHATSAPP_DISPLAY,
   whatsappUrl: WHATSAPP_URL,
+  mapsUrl:
+    'https://www.google.com/maps/search/?api=1&query=Av.+Oleg%C3%A1rio+Maciel%2C+531+-+Barra+da+Tijuca%2C+Rio+de+Janeiro+-+RJ%2C+23595-330',
   mapsEmbedUrl:
-    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d12345!2d-43.4883!3d-22.7663!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0:0x0!2zUnVhIElndWFsZGFkZSwgMTI2IC0gQ29tZW5kYWRvciBTb2FyZXMsIE5vdmEgSWd1YcOndSAtIFJKLCAyNjI3NS0zMjA!5e0!3m2!1spt-BR!2sbr!4v1707684000000',
+    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3672.9!2d-43.3049131!3d-23.0090697!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0:0x0!2zQXYuIE9sZWfDoXJpbyBNYWNpZWwsIDUzMSAtIEJhcnJhIGRhIFRpanVjYSwgUmlvIGRlIEphbmVpcm8gLSBSSiwgMjM1OTUtMzMw!5e0!3m2!1spt-BR!2sbr!4v1707684000000',
 } as const;
 
 export const FOOTER_MENU_LINKS: NavLinkItem[] = [
