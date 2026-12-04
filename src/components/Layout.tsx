@@ -10,12 +10,14 @@ interface LayoutProps {
 export const Layout: React.FC<LayoutProps> = ({ children }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const location = useLocation();
+  const isProductPage = location.pathname.startsWith('/produtos/');
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
     };
 
+    handleScroll();
     window.addEventListener('scroll', handleScroll);
 
     if (location.hash) {
@@ -26,6 +28,8 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
           target.scrollIntoView({ behavior: 'smooth' });
         }
       }, 100);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'auto' });
     }
 
     return () => window.removeEventListener('scroll', handleScroll);
@@ -33,7 +37,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
 
   return (
     <div className="min-h-screen bg-zinc-950 text-zinc-100 selection:bg-red-700 selection:text-white">
-      <Header isScrolled={isScrolled} />
+      <Header isScrolled={isScrolled || isProductPage} />
       {children}
       <Footer />
     </div>

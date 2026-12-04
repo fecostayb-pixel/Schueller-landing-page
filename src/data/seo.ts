@@ -1,0 +1,277 @@
+import { useEffect } from 'react';
+import { FLAGSHIP_MODELS, Product } from './products';
+import { CONTACT_INFO, FAQ_ITEMS, SITE_ASSETS, SITE_URL } from './siteConfig';
+
+export interface PageSeoMeta {
+  title: string;
+  description: string;
+  canonical: string;
+  ogType: 'website' | 'product';
+  ogImage: string;
+  ogImageAlt: string;
+  jsonLd: Record<string, unknown>;
+}
+
+const ORGANIZATION_ID = `${SITE_URL}/#organization`;
+const LOCAL_BUSINESS_ID = `${SITE_URL}/#localbusiness`;
+const WEBSITE_ID = `${SITE_URL}/#website`;
+
+function buildOrganizationSchema() {
+  return {
+    '@type': 'Organization',
+    '@id': ORGANIZATION_ID,
+    name: 'Enceradeiras Schueller',
+    alternateName: 'Schueller Industrial',
+    url: `${SITE_URL}/`,
+    logo: `${SITE_URL}${SITE_ASSETS.logo}`,
+    foundingDate: '1966',
+    telephone: CONTACT_INFO.phoneE164,
+    email: CONTACT_INFO.commercialEmail,
+    contactPoint: {
+      '@type': 'ContactPoint',
+      telephone: CONTACT_INFO.phoneE164,
+      contactType: 'sales',
+      areaServed: 'BR',
+      availableLanguage: ['Portuguese'],
+    },
+  };
+}
+
+function buildLocalBusinessSchema() {
+  return {
+    '@type': 'LocalBusiness',
+    '@id': LOCAL_BUSINESS_ID,
+    name: 'Enceradeiras Schueller',
+    description:
+      'Venda de enceradeiras industriais e profissionais Schueller (S-300, S-350, S-410 e S-510), peças originais, discos, produtos químicos e recondicionamento de enceradeiras na Barra da Tijuca, Rio de Janeiro.',
+    url: `${SITE_URL}/`,
+    image: `${SITE_URL}${SITE_ASSETS.heroPrimary}`,
+    logo: `${SITE_URL}${SITE_ASSETS.logo}`,
+    telephone: CONTACT_INFO.phoneE164,
+    email: CONTACT_INFO.commercialEmail,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: CONTACT_INFO.addressLine1,
+      addressLocality: 'Rio de Janeiro',
+      addressRegion: 'RJ',
+      postalCode: '23595-330',
+      addressCountry: 'BR',
+    },
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: CONTACT_INFO.geo.latitude,
+      longitude: CONTACT_INFO.geo.longitude,
+    },
+    areaServed: [
+      {
+        '@type': 'AdministrativeArea',
+        name: 'Barra da Tijuca, Rio de Janeiro - RJ',
+      },
+      {
+        '@type': 'City',
+        name: 'Rio de Janeiro',
+      },
+    ],
+    parentOrganization: {
+      '@id': ORGANIZATION_ID,
+    },
+  };
+}
+
+export function getHomeSeoMeta(): PageSeoMeta {
+  const canonical = `${SITE_URL}/`;
+  const title =
+    'Enceradeiras Industriais Schueller na Barra da Tijuca, RJ | Venda, Peças e Reforma';
+  const description =
+    'Venda de enceradeiras industriais e profissionais Schueller (S-300, S-350, S-410 e S-510), peças originais, discos, químicos e recondicionamento na Barra da Tijuca, Rio de Janeiro.';
+
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      buildOrganizationSchema(),
+      buildLocalBusinessSchema(),
+      {
+        '@type': 'WebSite',
+        '@id': WEBSITE_ID,
+        url: canonical,
+        name: 'Enceradeiras Schueller',
+        inLanguage: 'pt-BR',
+        publisher: {
+          '@id': ORGANIZATION_ID,
+        },
+      },
+      {
+        '@type': 'WebPage',
+        '@id': `${SITE_URL}/#webpage`,
+        url: canonical,
+        name: title,
+        description,
+        inLanguage: 'pt-BR',
+        isPartOf: {
+          '@id': WEBSITE_ID,
+        },
+        about: {
+          '@id': LOCAL_BUSINESS_ID,
+        },
+      },
+      {
+        '@type': 'ItemList',
+        name: 'Linha de Enceradeiras Industriais Schueller',
+        itemListElement: FLAGSHIP_MODELS.map((model, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          name: model.name,
+          url: `${SITE_URL}/produtos/${model.slug}`,
+        })),
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: FAQ_ITEMS.map((item) => ({
+          '@type': 'Question',
+          name: item.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: item.answer,
+          },
+        })),
+      },
+    ],
+  };
+
+  return {
+    title,
+    description,
+    canonical,
+    ogType: 'website',
+    ogImage: `${SITE_URL}${SITE_ASSETS.heroPrimary}`,
+    ogImageAlt: 'Enceradeira Industrial Schueller com escova e disco profissional',
+    jsonLd,
+  };
+}
+
+export function getProductSeoMeta(product: Product): PageSeoMeta {
+  const slug = product.slug || product.id;
+  const canonical = `${SITE_URL}/produtos/${slug}`;
+  const title =
+    product.seoTitle || `${product.name} | Enceradeiras Industriais Schueller — RJ`;
+  const description =
+    product.seoDescription ||
+    `${product.name}: ${product.description} Consulte especificações técnicas e atendimento na Barra da Tijuca, Rio de Janeiro.`;
+
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      buildOrganizationSchema(),
+      {
+        '@type': 'WebPage',
+        '@id': `${canonical}#webpage`,
+        url: canonical,
+        name: title,
+        description,
+        inLanguage: 'pt-BR',
+        isPartOf: {
+          '@id': WEBSITE_ID,
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Início',
+            item: `${SITE_URL}/`,
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Catálogo',
+            item: `${SITE_URL}/#loja`,
+          },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: product.name,
+            item: canonical,
+          },
+        ],
+      },
+      {
+        '@type': 'Product',
+        name: product.name,
+        description: product.seoDescription || product.description,
+        sku: product.modelCode || product.id.toUpperCase(),
+        model: product.modelCode || product.name,
+        category: 'Enceradeiras Industriais',
+        image: [`${SITE_URL}${product.imageUrl}`],
+        url: canonical,
+        brand: {
+          '@type': 'Brand',
+          name: 'Schueller',
+        },
+        manufacturer: {
+          '@id': ORGANIZATION_ID,
+        },
+        additionalProperty: product.specs.map((spec) => ({
+          '@type': 'PropertyValue',
+          name: 'Especificação Técnica',
+          value: spec,
+        })),
+      },
+    ],
+  };
+
+  return {
+    title,
+    description,
+    canonical,
+    ogType: 'product',
+    ogImage: `${SITE_URL}${product.imageUrl}`,
+    ogImageAlt: product.imageAlt,
+    jsonLd,
+  };
+}
+
+function setMetaTag(selector: string, attrName: 'name' | 'property', key: string, content: string) {
+  let tag = document.head.querySelector<HTMLMetaElement>(selector);
+  if (!tag) {
+    tag = document.createElement('meta');
+    tag.setAttribute(attrName, key);
+    document.head.appendChild(tag);
+  }
+  tag.setAttribute('content', content);
+}
+
+export function usePageSeo(meta: PageSeoMeta) {
+  useEffect(() => {
+    document.title = meta.title;
+    setMetaTag('meta[name="description"]', 'name', 'description', meta.description);
+    setMetaTag('meta[property="og:type"]', 'property', 'og:type', meta.ogType);
+    setMetaTag('meta[property="og:title"]', 'property', 'og:title', meta.title);
+    setMetaTag('meta[property="og:description"]', 'property', 'og:description', meta.description);
+    setMetaTag('meta[property="og:url"]', 'property', 'og:url', meta.canonical);
+    setMetaTag('meta[property="og:image"]', 'property', 'og:image', meta.ogImage);
+    setMetaTag('meta[property="og:image:alt"]', 'property', 'og:image:alt', meta.ogImageAlt);
+    setMetaTag('meta[name="twitter:title"]', 'name', 'twitter:title', meta.title);
+    setMetaTag('meta[name="twitter:description"]', 'name', 'twitter:description', meta.description);
+    setMetaTag('meta[name="twitter:image"]', 'name', 'twitter:image', meta.ogImage);
+
+    let canonicalTag = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!canonicalTag) {
+      canonicalTag = document.createElement('link');
+      canonicalTag.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonicalTag);
+    }
+    canonicalTag.setAttribute('href', meta.canonical);
+
+    const scriptId = 'schueller-seo-jsonld';
+    let scriptTag = document.getElementById(scriptId) as HTMLScriptElement | null;
+    if (!scriptTag) {
+      scriptTag = document.createElement('script');
+      scriptTag.id = scriptId;
+      scriptTag.type = 'application/ld+json';
+      document.head.appendChild(scriptTag);
+    }
+    scriptTag.textContent = JSON.stringify(meta.jsonLd);
+  }, [meta]);
+}

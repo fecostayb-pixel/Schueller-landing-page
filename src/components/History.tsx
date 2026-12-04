@@ -12,7 +12,7 @@ export const History: React.FC = () => {
               {HISTORY_TIMELINE.map((item, idx) => (
                 <motion.div
                   key={item.year}
-                  initial={{ opacity: 0, x: -20 }}
+                  initial={{ opacity: 0.99, x: -16 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: idx * 0.1 }}

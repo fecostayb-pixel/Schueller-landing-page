@@ -1,11 +1,14 @@
 import React from 'react';
-import { ArrowUp, Facebook, Instagram } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowUp } from 'lucide-react';
+import { FLAGSHIP_MODELS } from '../data/products';
 import {
   CONTACT_INFO,
   FOOTER_LINE_LINKS,
   FOOTER_MENU_LINKS,
   SITE_ASSETS,
 } from '../data/siteConfig';
+import { trackWhatsAppClick } from '../utils/analytics';
 
 export const Footer: React.FC = () => {
   const scrollToTop = () => {
@@ -18,7 +21,15 @@ export const Footer: React.FC = () => {
         <div className="flex flex-col lg:flex-row justify-between gap-20 mb-20">
           <div className="max-w-md">
             <div className="flex items-center gap-4 mb-8">
-              <img src={SITE_ASSETS.logo} alt="Schueller" className="h-12 w-auto brightness-125" />
+              <img
+                src={SITE_ASSETS.logo}
+                alt="Logotipo Enceradeiras Schueller"
+                width={48}
+                height={48}
+                loading="lazy"
+                decoding="async"
+                className="h-12 w-auto brightness-125"
+              />
               <div>
                 <span className="block text-[10px] font-black text-red-600 uppercase tracking-[0.4em] leading-none mb-1">
                   Enceradeiras
@@ -29,30 +40,18 @@ export const Footer: React.FC = () => {
               </div>
             </div>
 
-            <p className="text-zinc-500 text-sm leading-relaxed mb-10 font-medium">
+            <p className="text-zinc-500 text-sm leading-relaxed mb-6 font-medium">
               A maior referência em enceradeiras industriais do Brasil. Equipamentos projetados
-              para durar décadas, com assistência técnica e peças originais.
+              para durar décadas, com assistência técnica, peças originais e atendimento na Barra da
+              Tijuca, Rio de Janeiro.
             </p>
 
-            <div className="flex gap-4">
-              <a
-                href="#"
-                aria-label="Facebook"
-                className="w-10 h-10 flex items-center justify-center bg-zinc-900 border border-zinc-800 text-zinc-500 hover:text-white hover:border-red-700 transition-all rounded-sm group"
-              >
-                <Facebook className="w-4 h-4 group-hover:scale-110 transition-transform" />
-              </a>
-              <a
-                href="#"
-                aria-label="Instagram"
-                className="w-10 h-10 flex items-center justify-center bg-zinc-900 border border-zinc-800 text-zinc-500 hover:text-white hover:border-red-700 transition-all rounded-sm group"
-              >
-                <Instagram className="w-4 h-4 group-hover:scale-110 transition-transform" />
-              </a>
-            </div>
+            <p className="text-zinc-600 text-xs leading-relaxed">
+              {CONTACT_INFO.addressLine1} — {CONTACT_INFO.addressLine2}
+            </p>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-12 lg:gap-24">
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-12 lg:gap-20">
             <div>
               <h4 className="text-white text-[11px] font-black uppercase tracking-[0.3em] mb-10 relative inline-block">
                 Menu
@@ -61,12 +60,12 @@ export const Footer: React.FC = () => {
               <ul className="space-y-4">
                 {FOOTER_MENU_LINKS.map((item, idx) => (
                   <li key={idx}>
-                    <a
-                      href={item.href}
-                      className="text-zinc-600 text-[11px] font-bold hover:text-white transition-colors uppercase tracking-widest block"
+                    <Link
+                      to={`/${item.href}`}
+                      className="text-zinc-500 text-[11px] font-bold hover:text-white transition-colors uppercase tracking-widest block"
                     >
                       {item.label}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -74,18 +73,28 @@ export const Footer: React.FC = () => {
 
             <div>
               <h4 className="text-white text-[11px] font-black uppercase tracking-[0.3em] mb-10 relative inline-block">
-                Linhas
+                Linhas &amp; Modelos
                 <div className="absolute -bottom-3 left-0 w-10 h-[2px] bg-red-700" />
               </h4>
               <ul className="space-y-4">
+                {FLAGSHIP_MODELS.map((model) => (
+                  <li key={model.id}>
+                    <Link
+                      to={`/produtos/${model.slug}`}
+                      className="text-zinc-500 text-[11px] font-bold hover:text-white transition-colors uppercase tracking-widest block"
+                    >
+                      Enceradeira {model.modelCode}
+                    </Link>
+                  </li>
+                ))}
                 {FOOTER_LINE_LINKS.map((item, idx) => (
                   <li key={idx}>
-                    <a
-                      href={item.href}
-                      className="text-zinc-600 text-[11px] font-bold hover:text-white transition-colors uppercase tracking-widest block"
+                    <Link
+                      to={`/${item.href}`}
+                      className="text-zinc-500 text-[11px] font-bold hover:text-white transition-colors uppercase tracking-widest block"
                     >
                       {item.label}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -105,6 +114,7 @@ export const Footer: React.FC = () => {
                     href={CONTACT_INFO.whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => trackWhatsAppClick('footer')}
                     className="text-white text-xl font-black hover:text-red-500 transition-colors whitespace-nowrap"
                   >
                     {CONTACT_INFO.phoneDisplay}
@@ -127,14 +137,14 @@ export const Footer: React.FC = () => {
         </div>
 
         <div className="pt-12 border-t border-zinc-900 flex flex-col md:flex-row justify-between items-center gap-8">
-          <p className="text-zinc-700 text-[9px] font-black uppercase tracking-[0.4em] text-center md:text-left">
-            © {new Date().getFullYear()} ENCERADEIRAS SCHUELLER. QUALIDADE E TRADICÃO INDUSTRIAL
+          <p className="text-zinc-600 text-[9px] font-black uppercase tracking-[0.4em] text-center md:text-left">
+            © {new Date().getFullYear()} ENCERADEIRAS SCHUELLER. QUALIDADE E TRADIÇÃO INDUSTRIAL
             DESDE 1966.
           </p>
           <button
             type="button"
             onClick={scrollToTop}
-            className="group flex items-center gap-3 text-zinc-600 hover:text-white transition-all text-[10px] font-black tracking-widest uppercase"
+            className="group flex items-center gap-3 text-zinc-500 hover:text-white transition-all text-[10px] font-black tracking-widest uppercase"
           >
             Topo
             <div className="w-8 h-8 rounded-full border border-zinc-800 flex items-center justify-center group-hover:border-red-700 group-hover:bg-red-700 group-hover:text-white transition-all">

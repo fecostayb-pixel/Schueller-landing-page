@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://schueller-landing-page-lgbi.vercel.app/sitemap.xml

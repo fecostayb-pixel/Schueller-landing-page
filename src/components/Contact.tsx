@@ -1,6 +1,7 @@
 import React from 'react';
 import { Mail, MapPin, MessageSquare, Phone } from 'lucide-react';
 import { CONTACT_INFO } from '../data/siteConfig';
+import { trackPhoneClick, trackWhatsAppClick } from '../utils/analytics';
 
 export const Contact: React.FC = () => {
   return (
@@ -9,7 +10,7 @@ export const Contact: React.FC = () => {
         <div className="grid lg:grid-cols-2 gap-16">
           <div>
             <span className="text-red-700 font-industrial tracking-widest text-sm uppercase block mb-4">
-              Entre em Contato
+              Entre em Contato • Barra da Tijuca, RJ
             </span>
             <h2 className="text-4xl md:text-6xl font-industrial font-bold text-zinc-900 uppercase mb-12 leading-tight">
               Vamos Falar <br />
@@ -22,9 +23,9 @@ export const Contact: React.FC = () => {
                   <MapPin className="w-6 h-6 text-red-700" />
                 </div>
                 <div>
-                  <h4 className="font-industrial text-zinc-900 mb-2 uppercase tracking-widest text-sm">
+                  <h3 className="font-industrial text-zinc-900 mb-2 uppercase tracking-widest text-sm">
                     Localização
-                  </h4>
+                  </h3>
                   <a
                     href={CONTACT_INFO.mapsUrl}
                     target="_blank"
@@ -42,10 +43,15 @@ export const Contact: React.FC = () => {
                   <Mail className="w-6 h-6 text-red-700" />
                 </div>
                 <div>
-                  <h4 className="font-industrial text-zinc-900 mb-2 uppercase tracking-widest text-sm">
+                  <h3 className="font-industrial text-zinc-900 mb-2 uppercase tracking-widest text-sm">
                     E-mail
-                  </h4>
-                  <p className="text-zinc-600 text-sm">{CONTACT_INFO.commercialEmail}</p>
+                  </h3>
+                  <a
+                    href={`mailto:${CONTACT_INFO.commercialEmail}`}
+                    className="text-zinc-600 hover:text-red-700 transition-colors text-sm"
+                  >
+                    {CONTACT_INFO.commercialEmail}
+                  </a>
                 </div>
               </div>
 
@@ -54,10 +60,16 @@ export const Contact: React.FC = () => {
                   <Phone className="w-6 h-6 text-red-700" />
                 </div>
                 <div>
-                  <h4 className="font-industrial text-zinc-900 mb-2 uppercase tracking-widest text-sm">
+                  <h3 className="font-industrial text-zinc-900 mb-2 uppercase tracking-widest text-sm">
                     Atendimento
-                  </h4>
-                  <p className="text-zinc-600 text-sm">{CONTACT_INFO.phoneDisplay}</p>
+                  </h3>
+                  <a
+                    href={`tel:${CONTACT_INFO.phoneE164.replace(/-/g, '')}`}
+                    onClick={() => trackPhoneClick('contact')}
+                    className="text-zinc-600 hover:text-red-700 transition-colors text-sm"
+                  >
+                    {CONTACT_INFO.phoneDisplay}
+                  </a>
                 </div>
               </div>
             </div>
@@ -67,6 +79,7 @@ export const Contact: React.FC = () => {
                 href={CONTACT_INFO.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackWhatsAppClick('contact')}
                 className="inline-flex items-center gap-4 bg-green-600 hover:bg-green-700 text-white px-10 py-5 font-industrial tracking-widest text-sm transition-all rounded-xl shadow-xl shadow-green-600/20"
               >
                 <MessageSquare className="w-5 h-5" />
@@ -84,7 +97,7 @@ export const Contact: React.FC = () => {
               allowFullScreen
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              title="Localização Schueller"
+              title="Localização Enceradeiras Schueller na Barra da Tijuca, Rio de Janeiro"
             />
           </div>
         </div>

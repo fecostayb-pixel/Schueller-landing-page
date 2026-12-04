@@ -8,13 +8,20 @@ export interface TimelineItem {
   event: string;
 }
 
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+export const SITE_URL = 'https://schueller-landing-page-lgbi.vercel.app';
+
 export const SITE_ASSETS = {
-  logo: './images/logo.png',
-  heroPrimary: './images/shculler.webp',
-  heroFallback: './images/hero-bg.jpg',
-  recondInitial: './images/recond-initial.jpg',
-  recondReview: './images/recond-review.jpg',
-  recondFinal: './images/recond-final.jpg',
+  logo: '/images/logo-enceradeiras-schueller.png',
+  heroPrimary: '/images/enceradeira-industrial-schueller-hero.jpg',
+  heroFallback: '/images/enceradeira-industrial-schueller-hero.jpg',
+  recondInitial: '/images/recondicionamento-enceradeira-antes.jpg',
+  recondReview: '/images/recondicionamento-enceradeira-revisao-tecnica.jpg',
+  recondFinal: '/images/recondicionamento-enceradeira-padrao-schueller.jpg',
 } as const;
 
 export const WHATSAPP_NUMBER = '5521976506860';
@@ -80,6 +87,44 @@ export const HISTORY_TIMELINE: TimelineItem[] = [
   { year: 'Hoje', event: 'Referência nacional em enceradeiras de alta performance.' },
 ];
 
+export const FAQ_ITEMS: FaqItem[] = [
+  {
+    question: 'Quem é a Enceradeiras Schueller?',
+    answer:
+      'Fundada em 1966 pela família Schueler no Rio de Janeiro, a Schueller é fabricante oficial de enceradeiras industriais de alta performance, desenvolvidas com base em tecnologia alemã, parceria de engenharia com profissionais do ITA e estrutura robusta em alumínio injetado.',
+  },
+  {
+    question: 'Quais equipamentos e modelos de enceradeiras industriais são comercializados?',
+    answer:
+      'A linha oficial de enceradeiras industriais Schueller conta com quatro modelos principais de 195 RPM: Schueller Industrial S-300 (0.5 HP), S-350 (0.75 HP), S-410 (1.0 HP com sistema triplo de engrenagens) e S-510 (1.5 HP com diâmetro estendido para operação contínua).',
+  },
+  {
+    question: 'Qual a diferença entre os modelos S-300, S-350, S-410 e S-510?',
+    answer:
+      'A S-300 (0.5 HP, cabo 15m) é compacta e ideal para corredores e áreas menores; a S-350 (0.75 HP) entrega equilíbrio entre porte e produtividade; a S-410 (1.0 HP) é a campeã de vendas para grandes áreas; e a S-510 (1.5 HP) oferece máxima produtividade para uso industrial pesado contínuo.',
+  },
+  {
+    question: 'Quais acessórios e produtos químicos para tratamento de pisos estão disponíveis?',
+    answer:
+      'O catálogo inclui discos abrasivos e de lustro (Disco Removedor Preto, Disco Limpador Verde e Disco Pelo de Porco) e linha química profissional (Limpador Premium Schueller neutro 1:100, Cera Acrílica High Gloss antiderrapante e Removedor de Ceras Ultra base água).',
+  },
+  {
+    question: 'A Schueller fornece peças originais de reposição?',
+    answer:
+      'Sim. Disponibilizamos peças originais de reposição com encaixe padrão de fábrica, como o Pinhão Original de 14 dentes em aço temperado, além de componentes revisados para manter a durabilidade dos equipamentos.',
+  },
+  {
+    question: 'Vocês oferecem manutenção, reforma e recondicionamento de enceradeiras?',
+    answer:
+      'Sim. Realizamos recondicionamento e reforma completa de enceradeiras industriais de qualquer marca, incluindo revisão de engrenagens e rolamentos, troca integral de fiação elétrica nas normas ABNT, remoção de oxidação, repintura eletrostática e teste de balanceamento dinâmico.',
+  },
+  {
+    question: 'Como solicitar atendimento ou orçamento na Barra da Tijuca e Rio de Janeiro?',
+    answer:
+      'O atendimento comercial é realizado diretamente pelo WhatsApp (21) 97650-6860 ou pelo e-mail comercial@enceradeiraschueller.com.br, com ponto de referência na Av. Olegário Maciel, 531 - Barra da Tijuca, Rio de Janeiro - RJ.',
+  },
+];
+
 export const CONTACT_INFO = {
   addressLine1: 'Av. Olegário Maciel, 531 - Barra da Tijuca',
   addressLine2: 'Rio de Janeiro - RJ, 23595-330',
@@ -87,17 +132,23 @@ export const CONTACT_INFO = {
   commercialEmail: 'comercial@enceradeiraschueller.com.br',
   supportEmail: 'contato@schueller.com.br',
   phoneDisplay: WHATSAPP_DISPLAY,
+  phoneE164: '+55-21-97650-6860',
   whatsappUrl: WHATSAPP_URL,
   mapsUrl:
     'https://www.google.com/maps/search/?api=1&query=Av.+Oleg%C3%A1rio+Maciel%2C+531+-+Barra+da+Tijuca%2C+Rio+de+Janeiro+-+RJ%2C+23595-330',
   mapsEmbedUrl:
     'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3672.9!2d-43.3049131!3d-23.0090697!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0:0x0!2zQXYuIE9sZWfDoXJpbyBNYWNpZWwsIDUzMSAtIEJhcnJhIGRhIFRpanVjYSwgUmlvIGRlIEphbmVpcm8gLSBSSiwgMjM1OTUtMzMw!5e0!3m2!1spt-BR!2sbr!4v1707684000000',
+  geo: {
+    latitude: -23.0090697,
+    longitude: -43.3049131,
+  },
 } as const;
 
 export const FOOTER_MENU_LINKS: NavLinkItem[] = [
   { label: 'Início', href: '#home' },
   { label: 'Catálogo', href: '#loja' },
   { label: 'Serviços', href: '#recondicionamento' },
+  { label: 'Dúvidas', href: '#duvidas' },
   { label: 'Contato', href: '#contato' },
 ];
 
