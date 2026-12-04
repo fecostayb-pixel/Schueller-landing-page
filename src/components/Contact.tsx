@@ -10,7 +10,7 @@ export const Contact: React.FC = () => {
         <div className="grid lg:grid-cols-2 gap-16">
           <div>
             <span className="text-red-700 font-industrial tracking-widest text-sm uppercase block mb-4">
-              Entre em Contato • Barra da Tijuca, RJ
+              Barra da Tijuca, RJ • Vendas para Todo o Brasil
             </span>
             <h2 className="text-4xl md:text-6xl font-industrial font-bold text-zinc-900 uppercase mb-12 leading-tight">
               Vamos Falar <br />

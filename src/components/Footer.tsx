@@ -41,9 +41,9 @@ export const Footer: React.FC = () => {
             </div>
 
             <p className="text-zinc-500 text-sm leading-relaxed mb-6 font-medium">
-              A maior referência em enceradeiras industriais do Brasil. Equipamentos projetados
-              para durar décadas, com assistência técnica, peças originais e atendimento na Barra da
-              Tijuca, Rio de Janeiro.
+              Equipamentos profissionais de limpeza e enceradeiras industriais Schueller. Referência
+              comercial na Barra da Tijuca, Rio de Janeiro, com vendas de equipamentos, discos,
+              peças, acessórios e produtos químicos para todos os estados do Brasil.
             </p>
 
             <p className="text-zinc-600 text-xs leading-relaxed">

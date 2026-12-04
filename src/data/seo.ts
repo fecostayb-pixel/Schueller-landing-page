@@ -20,13 +20,18 @@ function buildOrganizationSchema() {
   return {
     '@type': 'Organization',
     '@id': ORGANIZATION_ID,
-    name: 'Enceradeiras Schueller',
-    alternateName: 'Schueller Industrial',
+    name: 'Enceradeira Schueller',
+    alternateName: ['Enceradeiras Schueller', 'Schueller Industrial'],
+    description:
+      'Equipamentos profissionais de limpeza: comercialização de enceradeiras industriais Schueller (S-300, S-350, S-410 e S-510), discos, produtos químicos, peças e acessórios para clientes em todos os estados do Brasil, com localização física na Barra da Tijuca, Rio de Janeiro.',
     url: `${SITE_URL}/`,
     logo: `${SITE_URL}${SITE_ASSETS.logo}`,
-    foundingDate: '1966',
     telephone: CONTACT_INFO.phoneE164,
     email: CONTACT_INFO.commercialEmail,
+    areaServed: {
+      '@type': 'Country',
+      name: 'Brasil',
+    },
     contactPoint: {
       '@type': 'ContactPoint',
       telephone: CONTACT_INFO.phoneE164,
@@ -41,9 +46,10 @@ function buildLocalBusinessSchema() {
   return {
     '@type': 'LocalBusiness',
     '@id': LOCAL_BUSINESS_ID,
-    name: 'Enceradeiras Schueller',
+    name: 'Enceradeira Schueller',
+    alternateName: 'Enceradeiras Schueller',
     description:
-      'Venda de enceradeiras industriais e profissionais Schueller (S-300, S-350, S-410 e S-510), peças originais, discos, produtos químicos e recondicionamento de enceradeiras na Barra da Tijuca, Rio de Janeiro.',
+      'A Enceradeira Schueller atua no segmento de equipamentos profissionais de limpeza, com atendimento na Barra da Tijuca, Rio de Janeiro, e vendas para todo o Brasil. Comercializamos enceradeiras industriais S-300, S-350, S-410 e S-510, discos, produtos químicos, peças e acessórios, além de serviços de manutenção, reforma e recondicionamento.',
     url: `${SITE_URL}/`,
     image: `${SITE_URL}${SITE_ASSETS.heroPrimary}`,
     logo: `${SITE_URL}${SITE_ASSETS.logo}`,
@@ -54,6 +60,7 @@ function buildLocalBusinessSchema() {
       streetAddress: CONTACT_INFO.addressLine1,
       addressLocality: 'Rio de Janeiro',
       addressRegion: 'RJ',
+      postalCode: '22621-200',
       addressCountry: 'BR',
     },
     geo: {
@@ -80,9 +87,9 @@ function buildLocalBusinessSchema() {
 export function getHomeSeoMeta(): PageSeoMeta {
   const canonical = `${SITE_URL}/`;
   const title =
-    'Enceradeiras Industriais Schueller na Barra da Tijuca, RJ | Venda, Peças e Reforma';
+    'Enceradeira Industrial Schueller | Vendas para Todo o Brasil e Barra da Tijuca, RJ';
   const description =
-    'Venda de enceradeiras industriais e profissionais Schueller (S-300, S-350, S-410 e S-510), peças originais, discos, químicos e recondicionamento na Barra da Tijuca, Rio de Janeiro.';
+    'Enceradeiras industriais e profissionais Schueller (S-300, S-350, S-410 e S-510) para limpeza de pisos, discos, peças e acessórios com vendas para todo o Brasil. Referência na Barra da Tijuca, Rio de Janeiro.';
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -93,7 +100,8 @@ export function getHomeSeoMeta(): PageSeoMeta {
         '@type': 'WebSite',
         '@id': WEBSITE_ID,
         url: canonical,
-        name: 'Enceradeiras Schueller',
+        name: 'Enceradeira Schueller',
+        alternateName: 'Enceradeiras Schueller',
         inLanguage: 'pt-BR',
         publisher: {
           '@id': ORGANIZATION_ID,

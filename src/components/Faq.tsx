@@ -14,8 +14,9 @@ export const Faq: React.FC = () => {
             Perguntas Frequentes
           </h2>
           <p className="text-zinc-600 mt-4 text-base md:text-lg font-light">
-            Informações essenciais sobre nossas enceradeiras industriais, acessórios, peças
-            originais e atendimento técnico no Rio de Janeiro.
+            Informações essenciais sobre nossas enceradeiras industriais, discos, peças e
+            acessórios comercializados para todo o Brasil, além do atendimento na Barra da Tijuca,
+            Rio de Janeiro.
           </p>
         </div>
 

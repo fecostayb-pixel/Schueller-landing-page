@@ -33,14 +33,15 @@ export const Hero: React.FC = () => {
           transition={{ duration: 0.6 }}
         >
           <span className="inline-block px-4 py-1 bg-red-700/10 border border-red-700/20 text-red-400 rounded-full text-xs font-industrial tracking-[0.2em] mb-6">
-            Schueller • Desde 1966 • Rio de Janeiro
+            Barra da Tijuca, RJ • Vendas para Todo o Brasil
           </span>
           <h1 className="text-5xl md:text-7xl lg:text-8xl font-industrial font-bold mb-6 text-white drop-shadow-2xl shadow-black">
             A Referência em Enceradeiras Industriais
           </h1>
           <p className="text-lg md:text-xl text-zinc-200 max-w-3xl mx-auto mb-10 font-light leading-relaxed drop-shadow-md">
-            Fabricante oficial e exclusivo das enceradeiras profissionais Schueller — venda de
-            equipamentos, peças originais, acessórios e recondicionamento na Barra da Tijuca, RJ.
+            Equipamentos profissionais de limpeza e enceradeiras industriais Schueller (S-300,
+            S-350, S-410 e S-510), discos, peças e acessórios com vendas para todo o Brasil e
+            referência comercial na Barra da Tijuca, Rio de Janeiro.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 text-sm font-semibold tracking-widest uppercase">
             <a

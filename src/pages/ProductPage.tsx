@@ -81,13 +81,17 @@ const ProductPageContent: React.FC<ProductPageContentProps> = ({ product, seoMet
 
             <div>
               <span className="inline-block px-3 py-1 bg-red-700/15 border border-red-700/30 text-red-400 rounded-full text-xs font-industrial tracking-[0.2em] mb-4">
-                Enceradeira Industrial • {product.modelCode}
+                Enceradeira Industrial • {product.modelCode} • Vendas para Todo o Brasil
               </span>
               <h1 className="text-4xl md:text-6xl font-industrial font-bold text-white uppercase leading-tight mb-6">
                 {product.name}
               </h1>
-              <p className="text-zinc-300 text-lg font-light leading-relaxed mb-8">
+              <p className="text-zinc-300 text-lg font-light leading-relaxed mb-4">
                 {product.seoDescription || product.description}
+              </p>
+              <p className="text-zinc-400 text-sm font-light leading-relaxed mb-8">
+                Modelo comercializado pela Enceradeira Schueller para clientes em todos os estados
+                do Brasil, com referência comercial na Barra da Tijuca, Rio de Janeiro.
               </p>
 
               <div className="grid sm:grid-cols-2 gap-3 mb-10">
@@ -228,15 +232,16 @@ const ProductPageContent: React.FC<ProductPageContentProps> = ({ product, seoMet
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2 text-red-500 font-industrial text-xs uppercase tracking-[0.25em] mb-3">
               <Wrench className="w-4 h-4" />
-              Suporte e Recondicionamento • Barra da Tijuca, RJ
+              Vendas Nacionais e Referência na Barra da Tijuca, RJ
             </div>
             <h2 className="text-3xl font-industrial font-bold uppercase mb-3">
-              Atendimento Técnico e Peças Originais no Rio de Janeiro
+              Comercialização para Todo o Brasil e Suporte no Rio de Janeiro
             </h2>
             <p className="text-zinc-300 text-sm md:text-base font-light leading-relaxed">
-              Conte com o atendimento comercial da Schueller ({CONTACT_INFO.addressLine1} —{' '}
-              {CONTACT_INFO.addressLine2}) para venda de equipamentos, peças originais e
-              recondicionamento completo.
+              A Enceradeira Schueller comercializa a {product.modelCode}, discos, produtos químicos,
+              peças e acessórios para clientes em todos os estados do Brasil, mantendo sua
+              referência comercial e serviços de manutenção e recondicionamento a partir da{' '}
+              {CONTACT_INFO.addressLine1} — {CONTACT_INFO.addressLine2}.
             </p>
           </div>
           <a

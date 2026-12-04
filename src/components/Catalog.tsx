@@ -60,14 +60,14 @@ export const Catalog: React.FC = () => {
         <div className="flex flex-col lg:flex-row justify-between items-end mb-16 gap-8">
           <div className="max-w-2xl">
             <span className="text-red-700 font-industrial tracking-[0.3em] text-sm uppercase block mb-4">
-              Loja Oficial Schueller • Rio de Janeiro
+              Catálogo Oficial Schueller • Vendas para Todo o Brasil
             </span>
             <h2 className="text-4xl md:text-6xl font-industrial font-bold text-zinc-900 uppercase leading-tight">
               Catálogo Completo
             </h2>
             <p className="text-zinc-600 mt-4 text-lg">
-              Venda de enceradeiras industriais, discos abrasivos, produtos químicos e peças
-              originais com garantia direta.
+              Enceradeiras industriais para limpeza de pisos, discos para enceradeira industrial,
+              produtos químicos, peças e acessórios comercializados para todos os estados do Brasil.
             </p>
           </div>
 

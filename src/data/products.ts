@@ -35,9 +35,9 @@ export const PRODUCTS: Product[] = [
     specs: ['Motor 0.5 HP', '195 RPM', 'Cabo 15m', '18 meses garantia'],
     imageUrl: '/images/enceradeira-industrial-schueller-hero.jpg',
     imageAlt: 'Enceradeira Industrial Schueller S-300 com motor 0.5 HP e 195 RPM',
-    seoTitle: 'Enceradeira Industrial Schueller S-300 (0.5 HP) | Barra da Tijuca, RJ',
+    seoTitle: 'Enceradeira Industrial Schueller S-300 (0.5 HP) | Vendas para Todo o Brasil',
     seoDescription:
-      'Conheça a Enceradeira Industrial Schueller S-300 com motor 0.5 HP, 195 RPM, cabo de 15m e 18 meses de garantia. Compacta e potente para corredores, condomínios e áreas menores no Rio de Janeiro.',
+      'Enceradeira industrial e profissional Schueller S-300 (0.5 HP, 195 RPM, cabo 15m) para limpeza de pisos em corredores e áreas menores. Comercializada para todo o Brasil com referência na Barra da Tijuca, RJ.',
     idealFor: [
       'Corredores e áreas de circulação estreitas',
       'Condomínios residenciais e comerciais',
@@ -61,9 +61,9 @@ export const PRODUCTS: Product[] = [
     specs: ['Motor 0.75 HP', '195 RPM', 'Corpo em alumínio', '18 meses garantia'],
     imageUrl: '/images/enceradeira-industrial-schueller-hero.jpg',
     imageAlt: 'Enceradeira Industrial Schueller S-350 com motor 0.75 HP e corpo em alumínio',
-    seoTitle: 'Enceradeira Industrial Schueller S-350 (0.75 HP) | Barra da Tijuca, RJ',
+    seoTitle: 'Enceradeira Industrial Schueller S-350 (0.75 HP) | Vendas para Todo o Brasil',
     seoDescription:
-      'Enceradeira Profissional Schueller S-350 com motor 0.75 HP, 195 RPM, corpo em alumínio e 18 meses de garantia. Equilíbrio ideal entre tamanho e rendimento industrial no Rio de Janeiro.',
+      'Enceradeira profissional Schueller S-350 (0.75 HP, 195 RPM, corpo em alumínio) para limpeza e conservação de pisos. Vendas para clientes em todo o Brasil com atendimento na Barra da Tijuca, RJ.',
     idealFor: [
       'Condomínios de médio porte e áreas comuns',
       'Empresas de limpeza profissional e conservação predial',
@@ -87,9 +87,9 @@ export const PRODUCTS: Product[] = [
     specs: ['Motor 1.0 HP', '195 RPM', 'Sistema triplo de engrenagens', 'Garantia total'],
     imageUrl: '/images/enceradeira-industrial-schueller-hero.jpg',
     imageAlt: 'Enceradeira Industrial Schueller S-410 com motor 1.0 HP e sistema triplo de engrenagens',
-    seoTitle: 'Enceradeira Industrial Schueller S-410 (1.0 HP) | Barra da Tijuca, RJ',
+    seoTitle: 'Enceradeira Industrial Schueller S-410 (1.0 HP) | Vendas para Todo o Brasil',
     seoDescription:
-      'Enceradeira Industrial Schueller S-410, campeã de vendas com motor 1.0 HP, 195 RPM e sistema triplo de engrenagens. Alta performance para grandes áreas no Rio de Janeiro.',
+      'Enceradeira industrial Schueller S-410 (1.0 HP, 195 RPM, sistema triplo de engrenagens) para grandes áreas e pisos profissionais. Comercializada para todo o Brasil com referência na Barra da Tijuca, RJ.',
     idealFor: [
       'Grandes condomínios, shoppings e salões corporativos',
       'Hospitais e ambientes que exigem alto padrão de higienização de pisos',
@@ -113,9 +113,9 @@ export const PRODUCTS: Product[] = [
     specs: ['Motor 1.5 HP', '195 RPM', 'Diâmetro estendido', 'Industrial Pesada'],
     imageUrl: '/images/enceradeira-industrial-schueller-hero.jpg',
     imageAlt: 'Enceradeira Industrial Pesada Schueller S-510 com motor 1.5 HP e diâmetro estendido',
-    seoTitle: 'Enceradeira Industrial Schueller S-510 (1.5 HP) | Barra da Tijuca, RJ',
+    seoTitle: 'Enceradeira Industrial Schueller S-510 (1.5 HP) | Vendas para Todo o Brasil',
     seoDescription:
-      'Enceradeira Industrial Pesada Schueller S-510 com motor 1.5 HP, 195 RPM e diâmetro estendido para operação contínua e máxima produtividade no Rio de Janeiro.',
+      'Enceradeira industrial pesada Schueller S-510 (1.5 HP, 195 RPM, diâmetro estendido) para operação contínua e limpeza de grandes pisos. Comercializada para todo o Brasil com referência na Barra da Tijuca, RJ.',
     idealFor: [
       'Galpões, indústrias e pisos amplos de uso contínuo',
       'Hospitais, centros logísticos e grandes empreendimentos comerciais',
