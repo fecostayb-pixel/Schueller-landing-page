@@ -54,7 +54,6 @@ function buildLocalBusinessSchema() {
       streetAddress: CONTACT_INFO.addressLine1,
       addressLocality: 'Rio de Janeiro',
       addressRegion: 'RJ',
-      postalCode: '23595-330',
       addressCountry: 'BR',
     },
     geo: {
