@@ -44,7 +44,7 @@ export const Hero: React.FC = () => {
               href="#loja"
               className="group relative px-8 py-4 bg-white text-black font-industrial overflow-hidden flex items-center gap-2 transition-all hover:bg-zinc-200"
             >
-              Comprar Agora
+              Consultar Agora
               <ArrowRight className="w-4 h-4 transition-all group-hover:translate-x-1" />
             </a>
             <a

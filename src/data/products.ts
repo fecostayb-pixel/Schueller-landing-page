@@ -5,7 +5,7 @@ export interface Product {
   description: string;
   specs: string[];
   imageUrl: string;
-  price: number;
+  price?: number;
 }
 
 export const CATEGORY_SORT_ORDER = [
@@ -24,7 +24,6 @@ export const PRODUCTS: Product[] = [
     description: 'Compacta e potente. Ideal para áreas menores e corredores.',
     specs: ['Motor 0.5 HP', '195 RPM', 'Cabo 15m', '18 meses garantia'],
     imageUrl: './images/hero-bg.jpg',
-    price: 2978,
   },
   {
     id: 's350',
@@ -33,7 +32,6 @@ export const PRODUCTS: Product[] = [
     description: 'O equilíbrio perfeito entre tamanho e produção industrial.',
     specs: ['Motor 0.75 HP', '195 RPM', 'Corpo em alumínio', '18 meses garantia'],
     imageUrl: './images/hero-bg.jpg',
-    price: 3150,
   },
   {
     id: 's410',
@@ -42,7 +40,6 @@ export const PRODUCTS: Product[] = [
     description: 'Nossa campeã de vendas. Alta performance para grandes áreas.',
     specs: ['Motor 1.0 HP', '195 RPM', 'Sistema triplo de engrenagens', 'Garantia total'],
     imageUrl: './images/hero-bg.jpg',
-    price: 3450,
   },
   {
     id: 's510',
@@ -51,7 +48,6 @@ export const PRODUCTS: Product[] = [
     description: 'Máxima produtividade. Projetada para operação contínua.',
     specs: ['Motor 1.5 HP', '195 RPM', 'Diâmetro estendido', 'Industrial Pesada'],
     imageUrl: './images/hero-bg.jpg',
-    price: 3580,
   },
   {
     id: 'd-preto',
@@ -60,7 +56,6 @@ export const PRODUCTS: Product[] = [
     description: 'Remoção total de ceras antigas e seladores.',
     specs: ['Abrasivo pesado', 'Uso molhado', 'Alta durabilidade'],
     imageUrl: './images/picsum-blackdisc.jpg',
-    price: 85,
   },
   {
     id: 'd-verde',
@@ -69,7 +64,6 @@ export const PRODUCTS: Product[] = [
     description: 'Limpeza profunda e preparação para nova camada de cera.',
     specs: ['Abrasão média', 'Ideal para pisos de pedra', 'Fácil reposição'],
     imageUrl: './images/picsum-greendisc.jpg',
-    price: 82,
   },
   {
     id: 'd-porco',
@@ -78,7 +72,6 @@ export const PRODUCTS: Product[] = [
     description: 'O segredo do brilho espelhado em mármores e granitos.',
     specs: ['Fibras naturais', 'Lustro a seco', 'Padrão Profissional'],
     imageUrl: './images/picsum-pigdisc.jpg',
-    price: 125,
   },
   {
     id: 'q-limpador',
@@ -87,7 +80,6 @@ export const PRODUCTS: Product[] = [
     description: 'Detergente neutro concentrado para manutenção diária.',
     specs: ['Não agride a cera', 'Rendimento 1:100', 'Fragrância exclusiva'],
     imageUrl: './images/picsum-cleaner.jpg',
-    price: 65,
   },
   {
     id: 'q-cera',
@@ -96,7 +88,6 @@ export const PRODUCTS: Product[] = [
     description: 'Proteção e brilho intenso para todos os tipos de piso.',
     specs: ['Bases acrílicas', 'Padrão antiderrapante', 'Secagem rápida'],
     imageUrl: './images/picsum-wax.jpg',
-    price: 145,
   },
   {
     id: 'q-removedor',
@@ -105,7 +96,6 @@ export const PRODUCTS: Product[] = [
     description: 'Ação rápida para limpeza pesada de pisos encardidos.',
     specs: ['Baixo odor', 'Base água', 'Ação em 5 minutos'],
     imageUrl: './images/picsum-stripper.jpg',
-    price: 95,
   },
   {
     id: 'p-pinhao',
@@ -114,6 +104,5 @@ export const PRODUCTS: Product[] = [
     description: 'Engrenagem principal em aço temperado.',
     specs: ['Alta resistência', 'Encaixe padrão Schueller'],
     imageUrl: './images/picsum-gear.jpg',
-    price: 92,
   },
 ];
