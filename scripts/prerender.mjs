@@ -71,6 +71,12 @@ function applySeoToTemplate(template, html, meta, route) {
     `<meta name="twitter:image" content="${escapeHtmlAttr(meta.ogImage)}" />`
   );
 
+  const ga4Id = (process.env.VITE_GA4_MEASUREMENT_ID || '').trim();
+  const ga4Snippet = ga4Id
+    ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ga4Id)}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;window.__SCHUELLER_GA4_INITIALIZED__=true;gtag('js',new Date());gtag('config','${ga4Id}',{send_page_view:true,anonymize_ip:true});</script>`
+    : '';
+  out = out.replace('<!--GA4_TAG_PLACEHOLDER-->', ga4Snippet);
+
   const jsonLdScript = `<script id="schueller-seo-jsonld" type="application/ld+json">${JSON.stringify(meta.jsonLd)}</script>`;
   out = out.replace('<!--SEO_JSONLD_PLACEHOLDER-->', jsonLdScript);
   out = out.replace('__PRERENDER_ROUTE__', route);

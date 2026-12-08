@@ -4,6 +4,7 @@ declare global {
   interface Window {
     dataLayer?: unknown[];
     gtag?: (...args: unknown[]) => void;
+    __SCHUELLER_GA4_INITIALIZED__?: boolean;
   }
 }
 
@@ -28,9 +29,20 @@ export function initAnalytics(): void {
 
   if (!GA4_ID) return;
 
+  // Prevent duplicate GA4 initialization when already injected statically at build time
+  if (
+    window.__SCHUELLER_GA4_INITIALIZED__ ||
+    document.querySelector('script[src*="googletagmanager.com/gtag/js"]')
+  ) {
+    window.__SCHUELLER_GA4_INITIALIZED__ = true;
+    return;
+  }
+
+  window.__SCHUELLER_GA4_INITIALIZED__ = true;
   window.dataLayer = window.dataLayer || [];
-  window.gtag = function gtag(...args: unknown[]) {
-    window.dataLayer?.push(args);
+  window.gtag = function gtag() {
+    // eslint-disable-next-line prefer-rest-params
+    window.dataLayer?.push(arguments);
   };
 
   const script = document.createElement('script');
@@ -60,12 +72,14 @@ export function trackEvent(
   params: Record<string, string | number | boolean> = {}
 ): void {
   if (typeof window === 'undefined') return;
-  const dedupeKey = `${eventName}:${JSON.stringify(params)}`;
+  const pagePath = window.location.pathname || '/';
+  const dedupeKey = `${eventName}:${pagePath}:${JSON.stringify(params)}`;
   if (!shouldDispatch(dedupeKey)) return;
 
   const payload = {
     ...params,
     lead_source: WHATSAPP_SOURCE_LABEL,
+    page_path: pagePath,
   };
 
   if (typeof window.gtag === 'function') {
@@ -76,12 +90,14 @@ export function trackEvent(
 export function trackWhatsAppClick(location: string): void {
   trackEvent('whatsapp_click', {
     cta_location: location,
+    interaction_type: 'whatsapp',
   });
 }
 
 export function trackQuoteRequestClick(location: string): void {
   trackEvent('quote_request_click', {
     cta_location: location,
+    interaction_type: 'quote_request',
   });
 }
 
@@ -89,6 +105,7 @@ export function trackProductClick(productId: string, productName: string): void 
   trackEvent('product_click', {
     item_id: productId,
     item_name: productName,
+    interaction_type: 'product_navigation',
   });
 }
 
@@ -101,11 +118,13 @@ export function trackProductConsultClick(
     item_id: productId,
     item_name: productName,
     item_category: category,
+    interaction_type: 'whatsapp_product_consult',
   });
 }
 
 export function trackPhoneClick(location: string): void {
   trackEvent('phone_click', {
     cta_location: location,
+    interaction_type: 'phone_call',
   });
 }

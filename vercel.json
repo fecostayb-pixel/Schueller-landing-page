@@ -45,7 +45,7 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!assets/|images/|fonts/|icons/|robots\\.txt|sitemap\\.xml|favicon\\.png|produtos/s-300|produtos/s-350|produtos/s-410|produtos/s-510).*)",
+      "source": "/((?!assets/|images/|fonts/|icons/|robots\\.txt|sitemap\\.xml|favicon\\.png|google2aeb990d4fc64b38\\.html|produtos/s-300|produtos/s-350|produtos/s-410|produtos/s-510).*)",
       "destination": "/index.html"
     }
   ]
