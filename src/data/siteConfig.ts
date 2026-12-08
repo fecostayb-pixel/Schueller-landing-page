@@ -19,6 +19,7 @@ export const SITE_ASSETS = {
   logo: '/images/logo-enceradeiras-schueller.png',
   heroPrimary: '/images/enceradeira-industrial-schueller-hero.jpg',
   heroFallback: '/images/enceradeira-industrial-schueller-hero.jpg',
+  heroVideo: '/images/enceradeira-industrial-schueller-hero.mp4',
   recondInitial: '/images/recondicionamento-enceradeira-antes.jpg',
   recondReview: '/images/recondicionamento-enceradeira-revisao-tecnica.jpg',
   recondFinal: '/images/recondicionamento-enceradeira-padrao-schueller.jpg',

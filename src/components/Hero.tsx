@@ -1,10 +1,63 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, ChevronDown } from 'lucide-react';
 import { SITE_ASSETS, WHATSAPP_URL } from '../data/siteConfig';
 import { trackWhatsAppClick } from '../utils/analytics';
 
+const HERO_MEDIA_MASK_STYLE: React.CSSProperties = {
+  maskImage: 'radial-gradient(circle at center, black 40%, transparent 70%)',
+  WebkitMaskImage: 'radial-gradient(circle at center, black 40%, transparent 70%)',
+};
+
 export const Hero: React.FC = () => {
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [isClient, setIsClient] = useState(false);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const [videoFailed, setVideoFailed] = useState(false);
+  const [isVideoPlaying, setIsVideoPlaying] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
+
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const updatePreference = (matches: boolean) => {
+      setPrefersReducedMotion(matches);
+      if (matches) {
+        setIsVideoPlaying(false);
+      }
+    };
+
+    updatePreference(mediaQuery.matches);
+    const handleChange = (event: MediaQueryListEvent) => updatePreference(event.matches);
+
+    if (typeof mediaQuery.addEventListener === 'function') {
+      mediaQuery.addEventListener('change', handleChange);
+      return () => mediaQuery.removeEventListener('change', handleChange);
+    }
+    mediaQuery.addListener(handleChange);
+    return () => mediaQuery.removeListener(handleChange);
+  }, []);
+
+  const shouldRenderVideo = isClient && !prefersReducedMotion && !videoFailed;
+
+  useEffect(() => {
+    if (!shouldRenderVideo) return;
+    const video = videoRef.current;
+    if (!video) return;
+
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+
+    const playPromise = video.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {
+        setIsVideoPlaying(false);
+      });
+    }
+  }, [shouldRenderVideo]);
+
   return (
     <div className="relative h-screen min-h-[700px] flex items-center justify-center overflow-hidden bg-zinc-950">
       <div className="absolute inset-0 bg-gradient-to-b from-zinc-950 via-transparent to-zinc-950 z-10 pointer-events-none" />
@@ -18,12 +71,33 @@ export const Hero: React.FC = () => {
           height={571}
           fetchPriority="high"
           decoding="sync"
-          style={{
-            maskImage: 'radial-gradient(circle at center, black 40%, transparent 70%)',
-            WebkitMaskImage: 'radial-gradient(circle at center, black 40%, transparent 70%)',
-          }}
-          className="w-full h-full object-cover md:object-contain scale-125 md:scale-150 brightness-[0.65] opacity-80"
+          style={HERO_MEDIA_MASK_STYLE}
+          className={`w-full h-full object-cover md:object-contain scale-125 md:scale-150 brightness-[0.65] transition-opacity duration-500 ${
+            isVideoPlaying ? 'opacity-0' : 'opacity-80'
+          }`}
         />
+        {shouldRenderVideo && (
+          <video
+            ref={videoRef}
+            src={SITE_ASSETS.heroVideo}
+            poster={SITE_ASSETS.heroFallback}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            aria-hidden="true"
+            onPlaying={() => setIsVideoPlaying(true)}
+            onError={() => {
+              setVideoFailed(true);
+              setIsVideoPlaying(false);
+            }}
+            style={HERO_MEDIA_MASK_STYLE}
+            className={`absolute inset-0 w-full h-full object-cover md:object-contain scale-125 md:scale-150 brightness-[0.65] pointer-events-none transition-opacity duration-500 ${
+              isVideoPlaying ? 'opacity-80' : 'opacity-0'
+            }`}
+          />
+        )}
       </div>
 
       <div className="relative z-20 flex flex-col items-center justify-center text-center px-6 max-w-5xl mx-auto mt-10">
