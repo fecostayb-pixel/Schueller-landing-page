@@ -42,6 +42,14 @@ export function buildWhatsAppUrl(message: string = WHATSAPP_DEFAULT_MESSAGE): st
 
 export const WHATSAPP_URL = buildWhatsAppUrl(WHATSAPP_DEFAULT_MESSAGE);
 
+export const WHATSAPP_GOOGLE_SOURCE_LABEL = 'Origem: Google Meu Negócio';
+export const WHATSAPP_GOOGLE_MESSAGE = [
+  'Olá! Vim pelo Google Meu Negócio da Enceradeiras Schueller.',
+  'Tenho interesse em conhecer os equipamentos, enceradeiras industriais, peças, discos, acessórios, produtos químicos e serviços de assistência técnica.',
+  'Gostaria de receber informações e um orçamento.',
+].join('\n\n');
+export const WHATSAPP_GOOGLE_URL = buildWhatsAppUrl(WHATSAPP_GOOGLE_MESSAGE);
+
 export const WHATSAPP_CONFIG = {
   sourceLabel: WHATSAPP_SOURCE_LABEL,
   number: WHATSAPP_NUMBER,

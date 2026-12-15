@@ -1,6 +1,7 @@
 import React from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { Layout } from './components/Layout';
+import { GoogleRedirectPage } from './pages/GoogleRedirectPage';
 import { HomePage } from './pages/HomePage';
 import { ProductPage } from './pages/ProductPage';
 
@@ -23,6 +24,7 @@ export const AppRoutes: React.FC = () => {
           </Layout>
         }
       />
+      <Route path="/google" element={<GoogleRedirectPage />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );

@@ -1,4 +1,4 @@
-import { WHATSAPP_SOURCE_LABEL } from '../data/siteConfig';
+import { WHATSAPP_GOOGLE_SOURCE_LABEL, WHATSAPP_SOURCE_LABEL } from '../data/siteConfig';
 
 declare global {
   interface Window {
@@ -77,14 +77,64 @@ export function trackEvent(
   if (!shouldDispatch(dedupeKey)) return;
 
   const payload = {
-    ...params,
     lead_source: WHATSAPP_SOURCE_LABEL,
     page_path: pagePath,
+    ...params,
   };
 
   if (typeof window.gtag === 'function') {
     window.gtag('event', eventName, payload);
   }
+}
+
+export function trackGoogleWhatsAppRedirect(
+  onComplete?: () => void,
+  timeoutMs = 350
+): () => void {
+  if (typeof window === 'undefined') {
+    return () => {};
+  }
+
+  let finished = false;
+  let timerId: number | undefined;
+
+  const finish = () => {
+    if (finished) return;
+    finished = true;
+    if (timerId !== undefined) {
+      window.clearTimeout(timerId);
+    }
+    onComplete?.();
+  };
+
+  if (typeof window.gtag === 'function') {
+    timerId = window.setTimeout(finish, timeoutMs);
+    window.gtag('event', 'whatsapp_click', {
+      lead_source: WHATSAPP_GOOGLE_SOURCE_LABEL,
+      cta_location: 'google_route',
+      interaction_type: 'whatsapp',
+      page_path: window.location.pathname || '/google',
+      event_callback: finish,
+      event_timeout: timeoutMs,
+    });
+  } else {
+    finish();
+  }
+
+  return () => {
+    finished = true;
+    if (timerId !== undefined) {
+      window.clearTimeout(timerId);
+    }
+  };
+}
+
+export function trackGoogleWhatsAppManualClick(): void {
+  trackEvent('whatsapp_click', {
+    lead_source: WHATSAPP_GOOGLE_SOURCE_LABEL,
+    cta_location: 'google_route',
+    interaction_type: 'whatsapp',
+  });
 }
 
 export function trackWhatsAppClick(location: string): void {
