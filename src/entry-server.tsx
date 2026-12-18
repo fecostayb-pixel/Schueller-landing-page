@@ -3,7 +3,12 @@ import { renderToString } from 'react-dom/server';
 import { StaticRouter } from 'react-router-dom';
 import { AppRoutes } from './App';
 import { FLAGSHIP_MODELS, getProductBySlug } from './data/products';
-import { getHomeSeoMeta, getProductSeoMeta, PageSeoMeta } from './data/seo';
+import {
+  getGoogleRedirectSeoMeta,
+  getHomeSeoMeta,
+  getProductSeoMeta,
+  PageSeoMeta,
+} from './data/seo';
 
 export interface PrerenderResult {
   html: string;
@@ -11,7 +16,7 @@ export interface PrerenderResult {
 }
 
 export function getPrerenderRoutes(): string[] {
-  return ['/', ...FLAGSHIP_MODELS.map((model) => `/produtos/${model.slug}`)];
+  return ['/', '/google', ...FLAGSHIP_MODELS.map((model) => `/produtos/${model.slug}`)];
 }
 
 export function render(url: string): PrerenderResult {
@@ -24,7 +29,9 @@ export function render(url: string): PrerenderResult {
   );
 
   let meta: PageSeoMeta;
-  if (url.startsWith('/produtos/')) {
+  if (url === '/google' || url === '/google/') {
+    meta = getGoogleRedirectSeoMeta();
+  } else if (url.startsWith('/produtos/')) {
     const slug = url.replace('/produtos/', '').replace(/\/$/, '');
     const product = getProductBySlug(slug);
     meta = product ? getProductSeoMeta(product) : getHomeSeoMeta();

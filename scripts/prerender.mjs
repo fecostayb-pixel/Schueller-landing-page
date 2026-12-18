@@ -30,6 +30,12 @@ function applySeoToTemplate(template, html, meta, route) {
     /<meta\s+name="description"[\s\S]*?\/>/i,
     `<meta name="description" content="${escapeHtmlAttr(meta.description)}" />`
   );
+  if (meta.robots) {
+    out = out.replace(
+      /<meta\s+name="robots"[\s\S]*?\/>/i,
+      `<meta name="robots" content="${escapeHtmlAttr(meta.robots)}" />`
+    );
+  }
   out = out.replace(
     /<link\s+rel="canonical"[\s\S]*?\/>/i,
     `<link rel="canonical" href="${escapeHtmlAttr(meta.canonical)}" />`

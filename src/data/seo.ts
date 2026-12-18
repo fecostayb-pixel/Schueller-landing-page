@@ -6,11 +6,15 @@ export interface PageSeoMeta {
   title: string;
   description: string;
   canonical: string;
+  robots?: string;
   ogType: 'website' | 'product';
   ogImage: string;
   ogImageAlt: string;
   jsonLd: Record<string, unknown>;
 }
+
+const DEFAULT_ROBOTS =
+  'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 
 const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 const LOCAL_BUSINESS_ID = `${SITE_URL}/#localbusiness`;
@@ -239,6 +243,41 @@ export function getProductSeoMeta(product: Product): PageSeoMeta {
   };
 }
 
+export function getGoogleRedirectSeoMeta(): PageSeoMeta {
+  const canonical = `${SITE_URL}/google`;
+  const title = 'Redirecionando para o WhatsApp | Enceradeiras Schueller';
+  const description =
+    'Atendimento comercial via WhatsApp da Enceradeiras Schueller para clientes vindos do Google Meu Negócio.';
+
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': `${canonical}#webpage`,
+        url: canonical,
+        name: title,
+        description,
+        inLanguage: 'pt-BR',
+        isPartOf: {
+          '@id': WEBSITE_ID,
+        },
+      },
+    ],
+  };
+
+  return {
+    title,
+    description,
+    canonical,
+    robots: 'noindex, nofollow',
+    ogType: 'website',
+    ogImage: `${SITE_URL}${SITE_ASSETS.heroPrimary}`,
+    ogImageAlt: 'Enceradeira Industrial Schueller com escova e disco profissional',
+    jsonLd,
+  };
+}
+
 function setMetaTag(selector: string, attrName: 'name' | 'property', key: string, content: string) {
   let tag = document.head.querySelector<HTMLMetaElement>(selector);
   if (!tag) {
@@ -253,6 +292,7 @@ export function usePageSeo(meta: PageSeoMeta) {
   useEffect(() => {
     document.title = meta.title;
     setMetaTag('meta[name="description"]', 'name', 'description', meta.description);
+    setMetaTag('meta[name="robots"]', 'name', 'robots', meta.robots || DEFAULT_ROBOTS);
     setMetaTag('meta[property="og:type"]', 'property', 'og:type', meta.ogType);
     setMetaTag('meta[property="og:title"]', 'property', 'og:title', meta.title);
     setMetaTag('meta[property="og:description"]', 'property', 'og:description', meta.description);
